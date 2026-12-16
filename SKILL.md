@@ -1,11 +1,13 @@
 ---
 name: professionalmodeling
-description: Reconstruct editable 3D geometry from scans, measured sections or reference photographs. Use for Rhino NURBS surfacing, footwear lasts and outsoles, product modeling, pattern design, surface continuity, solid cleanup, deviation analysis, wall and draft assessment, and revision reviews.
+description: Build clean, editable CAD geometry from measured sections, scans or photographs. Redraw outsole treads and sidewall relief from design curves. Use for Rhino NURBS surfacing, footwear lasts and outsoles, product modeling, pattern design, surface continuity, solid cleanup, deviation analysis, wall and draft assessment, and revision reviews.
 ---
 
 # Professional Modeling
 
-Start from the current design. Use its features, construction logic and scale. Never carry over a previous project's texture, motif count, symmetry, heel geometry, lettering or grading rules without evidence.
+Default to a fresh design reconstruction when asked to model a product from a scan. Use the scan for scale, landmarks, broad form and evidence of how features were made. Draw the intended geometry again from clean sections and editable curves. Do not transfer scanned relief, fitted residuals, wear, pits or triangulation into the finish. Reserve direct mesh cleanup or faithful replication of wear for explicit requests.
+
+Use finished examples to study construction, edge quality and layer structure. Never carry over a previous project's texture, motif count, symmetry, heel geometry, lettering or grading rules without evidence.
 
 ## Define the work
 
@@ -17,11 +19,17 @@ Start from the current design. Use its features, construction logic and scale. N
 ## Build the form before the detail
 
 - Keep editable layers for raw scan, datums, section curves, cleaned rails, master surfaces, detail cutters, inspection and final geometry. Record local transforms. Compare before and after in the same frame.
-- Register scans using stable landmarks. Preserve the transformation and a holdout region. Reject scale drift, mirrored alignment and fits dominated by repetitive detail. Extract transverse and longitudinal sections. Add stations around rapid changes and intentional creases.
+- Register scans using stable landmarks. Preserve the transformation and a holdout region. Reject scale drift, mirrored alignment and fits dominated by repetitive detail. Extract transverse and longitudinal sections. Fair new guides through the intended form. Keep the raw section polylines for comparison only. Add stations around rapid changes and intentional creases.
 - Build a low-complexity master. Use a single trimmed face per continuous plane when appropriate. Align seams and tangents before lofting. For closed circumferential profiles use `scripts/sidewall.py`. Avoid fitting across true discontinuities. Recheck section deviation whenever simplifying a surface. Keep control curves editable.
 - Use Rhino tools on geometry copies. Merge only compatible faces. Test positional continuity at joins, tangency where the design flows and curvature continuity where reflections must cross smoothly. Preserve deliberate breaks. The number of faces is a reporting metric, never the sole objective.
-- Read pattern boundaries as design constraints. Distinguish intended contact, prescribed clearance, overlap, sharp edges, soft returns, emboss and recess. Place repeats by physical arc length with a stable local frame. Check the full boundary, orientation, pitch and depth across transitions. Do not populate intentional blank areas.
+- Rebuild every intentional feature from its design boundaries. Follow the [pattern construction sequence](references/workflow.md#rebuild-the-pattern) for textured parts. Create actual relief, sharp lands, groove walls and controlled returns where present. Preserve smooth areas. Use `scripts/relief.py` only for matching feature families. Retain the generator inputs so a later pitch or depth change can regenerate the feature.
 - For footwear, identify toe spring, heel seat, waist, ball line, medial and lateral boundaries. Local symmetry needs evidence. Grade the base from size-specific dimensions, then re-evaluate detail spacing. Preserve attachment surfaces and interior volume according to the brief.
+
+## Review the finish before accepting the model
+
+- Inspect the actual geometry in neutral shaded side, underside, top and three-quarter views. Include a close view of repeats, terminations and the transition to a smooth region. Reject scan-like ripple, softened crests, stray impressions, visible seam jumps and clipped slivers. Rebuild the responsible curves or profiles.
+- Check protected dimensions independently from reconstructed relief and inferred surfaces. Use scan distance as a diagnostic. Never choose a rougher model because it has a smaller global deviation. Retain every specified dimensional limit and report failures.
+- Keep masters, guides, projected curves, cutters and the finished part independently accessible. Reopen the deliverable and distinguish a complete textured mesh from a smooth NURBS blank, an open relief surface or a joined detailed CAD solid. If a detailed NURBS solid is required, verify the joined result before claiming completion.
 
 ## Evaluate and revise
 

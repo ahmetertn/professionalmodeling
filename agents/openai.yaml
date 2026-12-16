@@ -1,4 +1,4 @@
 interface:
   display_name: "Professional Modeling"
-  short_description: "Rebuild and inspect editable NURBS and mesh geometry"
-  default_prompt: "Use $professionalmodeling to reconstruct the model, check its geometry, and report measured deviations."
+  short_description: "Rebuild clean CAD surfaces and crisp footwear relief"
+  default_prompt: "Use $professionalmodeling to rebuild the design from clean curves, check dimensions against the reference, and inspect relief, edges and topology."

@@ -1,6 +1,6 @@
 # Professional Modeling
 
-Turn measured sections and scan data into editable surfaces. Inspect shape changes, joins and mesh defects before accepting a revision. Developed around Rhino and footwear design, with no fixed pattern or model-specific dimensions.
+Use scans as dimensional references. Rebuild the fair body, sidewall and tread from editable design curves. Inspect shape changes, joins and mesh defects before accepting a revision. Developed around Rhino and footwear design, with no fixed pattern or model-specific dimensions.
 
 **[Modeling instructions](SKILL.md)** · **[Tool guide](references/workflow.md)** · **[20 source projects](references/upstream.md)** · **[Revision log template](references/revisions.md)**
 
@@ -10,6 +10,7 @@ Turn measured sections and scan data into editable surfaces. Inspect shape chang
 | --- | --- | --- |
 | Extract sections | `scripts/sections.py` | A layered 3DM, four NURBS guides and station measurements in CSV |
 | Build a sidewall | `scripts/sidewall.py` | One periodic NURBS surface from ordered closed rails, with optional control reduction |
+| Rebuild relief | [Pattern construction](references/workflow.md#rebuild-the-pattern) · `scripts/relief.py` | A periodic cord grid or nested tread outlines lifted onto a rocker |
 | Review a joint | `scripts/rhino_tools.py` | Sampled G0, G1 and G2 results, pattern intersection pairs, lofts and coplanar merge candidates in Rhino 8 |
 | Examine reflections | `scripts/zebra.py` | UV reflection bands on one complete surface |
 | Evaluate the model | `scripts/inspect_model.py` | JSON checks and an optional PLY deviation map |
@@ -56,6 +57,8 @@ Review the stations in Rhino. Draw and name the closed perimeter rails in a sepa
 python scripts/sidewall.py rails.3dm wall.3dm --stations 192 --simplify --tolerance 0.05
 python scripts/zebra.py wall.3dm bands.png --view 1 1 1
 ```
+
+Redraw the intended relief on the fair blank. Inspect the land edges, terminations and borders on the actual geometry. Review protected dimensions separately from intended texture changes. A small scan distance alone cannot establish finish quality.
 
 After joining the full master and exporting a mesh copy in the original frame, inspect both. Example limits must be replaced by project tolerances.
 

@@ -5,3 +5,4 @@ rhino3dm>=8.9
 pymeshlab>=2023.12
 rtree>=1.2
 Pillow>=10.0
+shapely>=2.0
