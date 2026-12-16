@@ -1,0 +1,4 @@
+interface:
+  display_name: "modellingskillv1"
+  short_description: "Taban formunu kur, NURBS yüzeyleri ve baskı ağını denetle"
+  default_prompt: "$modellingskillv1 ile bu tabanın kendi tasarımını esas al. Şablonları ve ana yüzeyleri kur, son dosyaları denetle ve düzeltmelerin kapsamını kaydet."
