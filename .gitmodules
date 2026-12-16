@@ -1,0 +1,80 @@
+[submodule "upstream/FreeCAD"]
+	path = upstream/FreeCAD
+	url = https://github.com/FreeCAD/FreeCAD.git
+	update = checkout
+[submodule "upstream/Open3D"]
+	path = upstream/Open3D
+	url = https://github.com/isl-org/Open3D.git
+	update = checkout
+[submodule "upstream/pcl"]
+	path = upstream/pcl
+	url = https://github.com/PointCloudLibrary/pcl.git
+	update = checkout
+[submodule "upstream/cadquery"]
+	path = upstream/cadquery
+	url = https://github.com/CadQuery/cadquery.git
+	update = checkout
+[submodule "upstream/instant-meshes"]
+	path = upstream/instant-meshes
+	url = https://github.com/wjakob/instant-meshes.git
+	update = checkout
+[submodule "upstream/cgal"]
+	path = upstream/cgal
+	url = https://github.com/CGAL/cgal.git
+	update = checkout
+[submodule "upstream/meshlab"]
+	path = upstream/meshlab
+	url = https://github.com/cnr-isti-vclab/meshlab.git
+	update = checkout
+[submodule "upstream/libigl"]
+	path = upstream/libigl
+	url = https://github.com/libigl/libigl.git
+	update = checkout
+[submodule "upstream/CloudCompare"]
+	path = upstream/CloudCompare
+	url = https://github.com/CloudCompare/CloudCompare.git
+	update = checkout
+[submodule "upstream/OCCT"]
+	path = upstream/OCCT
+	url = https://github.com/Open-Cascade-SAS/OCCT.git
+	update = checkout
+[submodule "upstream/manifold"]
+	path = upstream/manifold
+	url = https://github.com/elalish/manifold.git
+	update = checkout
+[submodule "upstream/NURBS-Python"]
+	path = upstream/NURBS-Python
+	url = https://github.com/orbingol/NURBS-Python.git
+	update = checkout
+[submodule "upstream/compute.rhino3d"]
+	path = upstream/compute.rhino3d
+	url = https://github.com/mcneel/compute.rhino3d.git
+	update = checkout
+[submodule "upstream/CurvesWB"]
+	path = upstream/CurvesWB
+	url = https://github.com/tomate44/CurvesWB.git
+	update = checkout
+[submodule "upstream/rhino3dm"]
+	path = upstream/rhino3dm
+	url = https://github.com/mcneel/rhino3dm.git
+	update = checkout
+[submodule "upstream/trimesh"]
+	path = upstream/trimesh
+	url = https://github.com/mikedh/trimesh.git
+	update = checkout
+[submodule "upstream/PyMeshLab"]
+	path = upstream/PyMeshLab
+	url = https://github.com/cnr-isti-vclab/PyMeshLab.git
+	update = checkout
+[submodule "upstream/build123d"]
+	path = upstream/build123d
+	url = https://github.com/build123d/build123d.git
+	update = checkout
+[submodule "upstream/freecad-shoe-last-wb"]
+	path = upstream/freecad-shoe-last-wb
+	url = https://github.com/peterzask/freecad-shoe-last-wb.git
+	update = checkout
+[submodule "upstream/3dp-shoes"]
+	path = upstream/3dp-shoes
+	url = https://github.com/dnewcome/3dp-shoes.git
+	update = checkout

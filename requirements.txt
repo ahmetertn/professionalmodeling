@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.12
+trimesh>=4.6
+rhino3dm>=8.9
+pymeshlab>=2023.12
+rtree>=1.2
+Pillow>=10.0

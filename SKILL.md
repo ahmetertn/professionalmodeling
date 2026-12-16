@@ -1,36 +1,32 @@
 ---
-name: modellingskillv1
-description: Ayakkabı tabanını tarama, ölçü, kalıp ve fotoğraflardan Rhino için düzenlenebilir NURBS yüzeylerle modelle, tasarıma göre desen kur, yüzey hatalarını teşhis et, baskı ağını denetle ve kullanıcı düzeltmelerini kapsamına göre sonraki işlere aktar. Taban modelleme, tersine mühendislik, şablon, 3DM ve STL revizyonu ile 3B baskı ön kontrolü taleplerinde kullan.
+name: professionalmodeling
+description: Reconstruct editable 3D geometry from scans, measured sections or reference photographs. Use for Rhino NURBS surfacing, footwear lasts and outsoles, product modeling, pattern design, surface continuity, solid cleanup, deviation analysis, wall and draft assessment, and revision reviews.
 ---
 
-# modellingskillv1
+# Professional Modeling
 
-Yeni işe o modelin kendi silueti, malzemesi, işlevi ve desen diliyle başla. Sade, düz, organik, geometrik, asimetrik ve karma tasarımları destekle. Eski tabanlardan motif, ölçü, doku, yükseklik, simetri, yazı veya adet devralma. Geçerli talebi ve son onaylı referansı öncele.
+Start from the current design. Use its features, construction logic and scale. Never carry over a previous project's texture, motif count, symmetry, heel geometry, lettering or grading rules without evidence.
 
-## 1. İşin sınırını belirle
+## Define the work
 
-- Teslimi ayır. Dış form prototipi, gerçek giyilebilir taban, kalıp ana modeli ve yalnızca görsel çalışma farklı kontroller gerektirir. Mevcut işi düzeltirken son sürümün kopyasıyla çalış. Orijinal taramayı ve onaylı bölgeleri koru.
-- Eldeki dosyaları incele. Birim, ölçek, sağ veya sol ayak, topuk yönü, zemin, burun kalkıklığı, bel, tarak ve topuk merkezini saptayıp kaydet. STL ölçeğini bilinen bir ölçüyle doğrula. Perspektif fotoğraftan kesin derinlik üretme. Eksik bölgeleri varsayım olarak işaretle.
-- Girişleri ölçülenler, fotoğraftan yorumlananlar ve müşterinin istediği değişiklikler olarak ayır. Çelişki sonucu etkiliyorsa o ölçüyü sor. Bağımsız çalışmaya devam et. Sadece fotoğraf varsa ölçek doğrulanana kadar oranlı bir çalışma yap.
-- Tasarım bölgelerini çıkar. Her bölge için form, başlangıç ve bitiş, tekrar varsa ritim, yön, kabartma veya oyuk, değişken ölçüler, kenar karakteri ve komşu bölgeyle ilişkiyi tanımla. Desensiz alanı boş bırak. BTT 37 adı veya açıkça o modele ait bir revizyon varsa [BTT 37 profiline](references/btt37.md) başvur. Diğer işlerde bu profili yükleme.
+1. Identify the deliverable. A trimmed patch, an open sidewall, a last, a sole assembly and a one-piece master have different acceptance criteria. Keep the original and approved regions intact. Work in a versioned copy.
+2. Check units, coordinate frame, handedness, landmarks, design axes, intended contact surfaces and pull direction. Verify a known dimension before treating STL coordinates as millimetres. Label photographed proportions as estimates. Ask for missing data only if it changes the result.
+3. Record the measurements, the artist's intended changes and the uncertain regions separately. Set acceptance thresholds from the brief and scan accuracy. Do not silently use example thresholds as production limits.
+4. Read [the modeling workflow](references/workflow.md). For unfamiliar operations inspect [the upstream index](references/upstream.md) and run `python scripts/adapters.py`. Prefer available, tested geometry operations. Do not execute code from linked projects or upload private geometry just because a source is listed.
 
-## 2. Şablonlardan ana yüzeyleri kur
+## Build the form before the detail
 
-1. Tarama gürültüsünü gerçek kırımlardan ayır. Zeminle temas alanlarını, üst ve alt sınırları, boy profilini ve en kesitleri ayrı düzenlenebilir katmanlara al. Büyük eğrilik değişimlerinde ara kesit ekle. [Araçlar ve yöntemler](references/yontemler.md) içindeki kesit aracını kullanabilirsin.
-2. Önce temiz ana gövdeyi kur. Eğri yönlerini, başlangıç dikişlerini ve karşılıklı anatomik noktaları hizala. Tek düzlemi tek kırpılmış yüzeyle, sürekli yan kuşağı uygun olduğunda tek periyodik yüzeyle oluştur. Formun gerektirdiği yerlerde kontrollü ek yüzey kullan. Üst kapak istenmişse yan eğime uyumlu kapat. Giyilebilir tasarımda gerekli iç hacmi ve montaj yüzeylerini koru.
-3. Gereksiz düğüm ve parçaları azalt. Tarama üçgenlerini tek tek NURBS'e çevirme. Yüzeyleri birleştirmeden önce ve sonra silueti, arasından geçilen kesitleri, dikişi ve en büyük ölçülen sapmayı karşılaştır. Gerçek keskin köşeyi ve farklı işlevli yüzeyleri koru. Toplam CAD yüzü, ana yüzey, detay yüzü ve STL üçgeni sayılarını ayrı ver.
-4. Konum birleşiminde G0, pürüzsüz geçişte G1, yansımanın sürekli akması istenen bombede gerekirse G2 hedefle. Bunları örnek kesitler, teğet ve eğrilik ölçümleriyle sınayıp gerçekleşen sürekliliği bildir. Topuğun simetrisini ancak tasarım gerektiriyorsa yerel eksende uygula.
+- Keep editable layers for raw scan, datums, section curves, cleaned rails, master surfaces, detail cutters, inspection and final geometry. Record local transforms. Compare before and after in the same frame.
+- Register scans using stable landmarks. Preserve the transformation and a holdout region. Reject scale drift, mirrored alignment and fits dominated by repetitive detail. Extract transverse and longitudinal sections. Add stations around rapid changes and intentional creases.
+- Build a low-complexity master. Use a single trimmed face per continuous plane when appropriate. Align seams and tangents before lofting. For closed circumferential profiles use `scripts/sidewall.py`. Avoid fitting across true discontinuities. Recheck section deviation whenever simplifying a surface. Keep control curves editable.
+- Use Rhino tools on geometry copies. Merge only compatible faces. Test positional continuity at joins, tangency where the design flows and curvature continuity where reflections must cross smoothly. Preserve deliberate breaks. The number of faces is a reporting metric, never the sole objective.
+- Read pattern boundaries as design constraints. Distinguish intended contact, prescribed clearance, overlap, sharp edges, soft returns, emboss and recess. Place repeats by physical arc length with a stable local frame. Check the full boundary, orientation, pitch and depth across transitions. Do not populate intentional blank areas.
+- For footwear, identify toe spring, heel seat, waist, ball line, medial and lateral boundaries. Local symmetry needs evidence. Grade the base from size-specific dimensions, then re-evaluate detail spacing. Preserve attachment surfaces and interior volume according to the brief.
 
-## 3. Deseni tasarıma göre uygula
+## Evaluate and revise
 
-- Önce desensiz ana gövdeyi sakla. Şablon ve kesicileri ayrı tut. Serbest hatları kılavuz eğrilerle, tekrarlanan öğeleri gerçek yay uzunluğu, yerel normal ve yüzeyde ölçülen aralıkla taşı. Motifin enini, boyunu, yönünü, açısını ve derinliğini bağımsız ayarla. Boy serilerinde doku boyunu otomatik ölçekleme.
-- Geçişte tasarımın istediği temas, boşluk veya teğetliği bütün kenar boyunca incele. Devam eden dokuda alt ve yan boyunca sıra kayması, üst üste binen hücre, boş şerit ve yarım kesim ara. Ayrı tasarlanmış bölgeleri zorla birleştirme.
-- Keskin blok sınırını, yumuşak kanal dönüşünü ve yüzey parlaklığını ayrı yönet. Kavislerde kanal genişliğini, dip radyüsünü ve kalan et kalınlığını ölç. Kabartma ile oyuğun işaretini kesitte doğrula. Modelin tamamına yumuşatma uygulama.
-- Yüzey bozuk görünüyorsa aynı açıdan tel kafes, gölgeli görünüm, zebra ve kesitleri karşılaştır. Normaller, üst üste binen yüzeyler, ince kırpıntılar ve görüntüleme ağını denetle. Görüntü ağı değişince kaybolan gölgeyi CAD kesitiyle doğrula. Gerçek çukuru yerel şablon veya geçiş yüzeyinde düzelt.
-
-## 4. Kontrol et, düzelt, tekrar ölç
-
-- Dışa aktarılan 3DM ve STL'yi yeniden aç. [Araç kılavuzundaki](references/yontemler.md) kontrolleri çalıştır. Baskı gövdesini şablonlardan ve gizli kopyalardan ayır. Sorunlu bölgeyi konumuyla bildir, kaynağı düzelt ve son dosyayı yeniden denetle.
-- Alet toleransını, beklenen ölçü sapmasını, duvarları, dar boşlukları ve en küçük detayı hedef yazıcı, yön, malzeme ve gerçek kalibrasyonla karşılaştır. Bilinmiyorsa makine uygunluğunu doğrulanmadı olarak bırak. Dilimleyicide katmanları, desteği, kapanan olukları ve kaybolan detayları incele. Gerekirse modelden kritik bir bölgeyi örnek bas.
-- Teslimde istenen düzenlenebilir dosyayı, şablonları, baskı ağını ve aynı ölçekli yakın görünümleri sun. Her düzeltme için önceki durum, işlem, ölçüm, sonuç ve kalan belirsizliği kısaca yaz. Geometri, dilimleme, fiziksel baskı ve kullanım deneylerini ayrı değerlendir. Çalıştırmadığın testi geçmiş gösterme.
-- Kullanıcı düzeltme yaptığında [gelişim kaydını](references/gelisim.md) uygula. Bir tasarıma özgü tercihi bütün tabanlara taşıma. Dosya veya kural değişmediyse kalıcı öğrenme iddiasında bulunma.
+- Diagnose a shading change using sections, wireframe, normals, denser display tessellation and moving reflection bands. Inspect narrow trims and duplicate faces before changing the master. A global smoothing pass can erase design intent.
+- Run [the applicable checks](references/workflow.md) on reopened deliverables. A sidewall alone is an open surface. A full solid requires separate closure and topology checks. Report CAD faces, underlying surfaces and mesh triangles separately.
+- When defects appear, locate them and correct their source. Recheck the changed area and unaffected controls. Use `scripts/repair.py` only for its narrowly defined mesh cleanup. Never accept a failed or unmeasured revision by raising the tolerance.
+- Keep a [revision record](references/revisions.md). Generalize validated techniques, keep local decisions within the project and explain what persists. Never publish a private model, its measurements or examples without authorization.
+- Deliver the requested geometry, construction curves, comparable views and a concise report of actual measurements, skipped checks, assumptions and unresolved risks. Respond in the user's language. Keep project text and code in English unless requested otherwise.
