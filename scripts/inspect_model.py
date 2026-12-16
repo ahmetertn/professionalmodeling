@@ -18,6 +18,8 @@ def main():
     p.add_argument("model", type=Path)
     p.add_argument("--reference", type=Path, help="Aligned scan mesh")
     p.add_argument("--tolerance", type=positive, help="Two-way sampled distance limit")
+    p.add_argument("--cross-check", type=positive, metavar="MM",
+                   help="Maximum allowed distance disagreement with libigl")
     p.add_argument("--map", type=Path, help="New scan-to-model .ply heat map")
     p.add_argument("--wall", type=positive, help="Minimum allowed sampled wall")
     p.add_argument("--pull", type=float, nargs=3, help="Draft direction")
@@ -27,8 +29,8 @@ def main():
     a = p.parse_args()
     if not 1 <= a.samples <= 2000000:
         p.error("Specify 1 to 2000000 samples")
-    if bool(a.reference) != bool(a.tolerance) or (a.map and not a.reference):
-        p.error("Pair --reference and --tolerance before requesting --map")
+    if bool(a.reference) != bool(a.tolerance) or ((a.map or a.cross_check) and not a.reference):
+        p.error("Pair --reference and --tolerance before requesting --map or --cross-check")
     if bool(a.pull) != bool(a.angle) or (a.pull and (a.angle>=90 or not all(map(math.isfinite,a.pull)))):
         p.error("Pair --pull and --angle. Use a finite direction and angle below 90")
     for out, suffix in ((a.report,".json"),(a.map,".ply")):
@@ -45,7 +47,7 @@ def main():
             m = load_mesh(a.model)
             checks["topology"] = topology(m)
             if a.reference:
-                checks["deviation"] = compare(load_mesh(a.reference),m,a.samples,a.tolerance,a.map)
+                checks["deviation"] = compare(load_mesh(a.reference),m,a.samples,a.tolerance,a.map,a.cross_check)
             if a.pull:
                 data["draft_screen_only"] = draft(m,a.pull,a.angle)
             if a.wall:

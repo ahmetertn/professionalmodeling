@@ -30,6 +30,18 @@ python scripts/adapters.py
 
 To use the instructions in a compatible agent, place the repository under its skills directory as `professionalmodeling`, or open `SKILL.md` from the project. The core commands do not depend on a specific assistant.
 
+## Extended checks
+
+In a fresh Windows x64 Python 3.10 virtual environment, run the commands below from the repository root. The optional list includes the core packages. Keep the CAD bindings together at compatible versions. Installing a second OCP distribution into the same environment can replace shared files even when `pip check` passes.
+
+```sh
+python -m pip install -r requirements-optional.txt
+python -m pip check
+python -m unittest discover -s tests -v
+```
+
+Check the test summary for skips. The optional tests use synthetic geometry to exercise spline fitting, a through-slot cut, point-to-triangle distances, rigid alignment, a frustum loft, coplanar merging and parametric construction. Missing modules are skipped. Installed modules that fail to load count as errors.
+
 ## Example session
 
 Start with a scan aligned along X with the heel at the maximum X coordinate. Verify its units first.
@@ -51,6 +63,16 @@ After joining the full master and exporting a mesh copy in the original frame, i
 python scripts/inspect_model.py master.3dm --report solid.json
 python scripts/inspect_model.py model.stl --reference scan.stl --tolerance 0.15 --map deviation.ply --report review.json
 ```
+
+### Independent distance check
+
+With libigl available, measure the same points with Trimesh and libigl in both directions. The example uses a 0.15 mm shape tolerance and a separate 0.00001 mm numerical agreement limit. Choose both limits for the project.
+
+```sh
+python scripts/inspect_model.py model.stl --reference scan.stl --tolerance 0.15 --cross-check 0.00001 --report checked.json
+```
+
+The report flags any sample where the engines disagree on acceptance, even if their numerical difference is small. Inspect `cross_check.worst_xyz` in each direction. Agreement between algorithms cannot establish registration accuracy or rule out defects between samples.
 
 ## Scope
 

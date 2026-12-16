@@ -91,13 +91,27 @@ def stats(x):
                 rms=float(np.sqrt(np.mean(x*x))), maximum=float(np.max(x)))
 
 
-def compare(src, dst, count, tol, heatmap=None):
+def compare(src, dst, count, tol, heatmap=None, agreement=None):
+    if agreement is not None and not 0 < agreement < np.inf:
+        raise ValueError("Supply a positive finite agreement limit in mm")
     sides = []
     for i,(a,b) in enumerate(((src, dst), (dst, src))):
         points = tr.sample.sample_surface(a, count, seed=715+i)[0]
         d = measure(points, b)
         sides.append(dict(**stats(d), outside=int((d>tol).sum()),
                           worst_xyz=points[np.argmax(d)].tolist()))
+        if agreement is not None:
+            from adapters import distance_igl
+            other = distance_igl(points, b)
+            if other.shape != d.shape or not np.isfinite(other).all():
+                raise ValueError("Invalid second measurement")
+            delta = np.abs(d - other)
+            sides[-1]["cross_check"] = dict(
+                backend="libigl", limit_mm=agreement, maximum_mm=float(delta.max()),
+                worst_xyz=points[np.argmax(delta)].tolist(),
+                outside=int((delta > agreement).sum()),
+                classification_changes=int(np.count_nonzero((d > tol) != (other > tol))),
+                passed=bool(np.all(delta <= agreement) and np.all((d > tol) == (other > tol))))
         if i == 0 and heatmap:
             color = np.zeros((len(d), 4), dtype=np.uint8)
             color[:,0] = np.clip(d/tol*255,0,255)
@@ -105,7 +119,8 @@ def compare(src, dst, count, tol, heatmap=None):
             color[:,3] = 255
             with Path(heatmap).open("xb") as out:
                 out.write(tr.points.PointCloud(points, colors=color).export(file_type="ply"))
-    return dict(passed=all(s["outside"] == 0 for s in sides), limit_mm=tol,
+    return dict(passed=all(s["outside"] == 0 and s.get("cross_check", {}).get("passed", True)
+                           for s in sides), limit_mm=tol,
                 scan_to_model_mm=sides[0], model_to_scan_mm=sides[1])
 
 

@@ -38,9 +38,18 @@ def align_scan(moving, fixed, max_pair_mm, initial, backend="scipy", rounds=25):
         clouds = [o.geometry.PointCloud(o.utility.Vector3dVector(x)) for x in (a,b)]
         fit = reg.registration_icp(*clouds,max_pair_mm,T,reg.TransformationEstimationPointToPoint(False),
                                    reg.ICPConvergenceCriteria(max_iteration=rounds))
-        if len(fit.correspondence_set)<4:
+        pairs = np.asarray(fit.correspondence_set)
+        if len(pairs) < 4:
             raise ValueError("Insufficient matches")
-        return fit.transformation
+        for pts in (a[pairs[:, 0]], b[pairs[:, 1]]):
+            if np.linalg.matrix_rank(pts - pts.mean(0)) < 2:
+                raise ValueError("Insufficient non-collinear inliers")
+        transform = np.asarray(fit.transformation).copy()
+        rotation = transform[:3, :3]
+        if (not np.isfinite(transform).all() or np.linalg.det(rotation) <= 0 or
+                not np.allclose(rotation.T @ rotation, np.eye(3))):
+            raise ValueError("Registration did not produce a finite rigid transform")
+        return transform
     if backend != "scipy":
         raise ValueError("Unknown backend")
     tree = cKDTree(b)

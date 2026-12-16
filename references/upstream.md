@@ -29,10 +29,10 @@ Each source is pinned in [sources.json](sources.json) and in the public reposito
 
 - Run `python scripts/adapters.py` to check module discovery and PATH. A module being found only establishes availability to that interpreter. Check the version and run a smoke test before accepting output.
 - Fetch an individual source from a Git clone with `git submodule update --init --depth 1 -- upstream/Open3D`. Replace the directory name with the last part of the GitHub repository name. Source checkouts and installed packages are independent. The standalone agent copy can use the pinned links directly.
-- Install optional Python backends only as needed in a compatible environment. The packages include `open3d`, `cadquery` with its OCP binding, `manifold3d`, `geomdl` and `libigl`. Run a simple analytic fixture before processing project data. No optional installation is implied.
+- For optional backends, follow the [extended setup](../README.md#extended-checks). The [version list](../requirements-optional.txt) targets Windows x64 with Python 3.10. Use a clean environment. CadQuery 2.7 and build123d 0.10 share a single OCP 7.8 binding in this profile. Keep other versions in separate environments and test them independently.
 - For PCL, use the on_nurbs build option and fit a locally planar subset. For CloudCompare, use the aligned cloud as compared data and a tessellated reference as target. Check target normals before interpreting signs. For CGAL, use a bounded two-way mesh distance when a sampled maximum is inadequate.
 - Keep Rhino Compute disabled unless an authorized host is available. The Rhino helper runs locally. Check external code, data handling and licenses before redistribution.
 
 ## Verification status
 
-The initial verification exercised RhinoCommon in Rhino 8, the default SciPy rigid alignment, rhino3dm, Trimesh, PyMeshLab, the image renderer and the geometry test suite. Optional adapters and third-party desktop applications must be verified separately when enabled.
+The initial verification exercised RhinoCommon in Rhino 8, the default SciPy rigid alignment, rhino3dm, Trimesh, PyMeshLab, the image renderer and the geometry test suite. Run [the optional test suite](../tests/test_optional.py) to verify local backends. It checks known geometry and rejected inputs. Application discovery, source availability and successful import alone do not establish correct geometry. Desktop applications and remote services require separate verification.
