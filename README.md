@@ -82,3 +82,7 @@ The report flags any sample where the engines disagree on acceptance, even if th
 The tools assist an operator with reconstruction and geometric checks. An incomplete scan, an intentional design change or a sharp crease requires interpretation. A passing sample check cannot establish exact continuity everywhere. Keep private scans, reference images and case notes outside the public source tree.
 
 The upstream projects are pinned independently. They retain their own licenses and installation requirements. Only initialize the sources you intend to inspect. No external service receives model data through the included scripts.
+
+## License
+
+This project's original code and documentation are available under the [MIT License](LICENSE). Third-party projects and dependencies retain their own licenses.
